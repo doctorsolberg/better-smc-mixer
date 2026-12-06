@@ -1,0 +1,12 @@
+{
+  "displayname": "Better SMC-Mixer",
+  "what": "Alternative firmware for the M-Vave SMC-Mixer MIDI controller: four presets of four pages, every fader, encoder and button on its own CC, 14-bit CC, NRPN, note or pitch bend, a Shift layer, fader pickup and encoder acceleration. Set up live in a browser editor over USB or Bluetooth.",
+  "author": "doctorsolberg",
+  "kinds": [
+    "other"
+  ],
+  "editor": "https://doctorsolberg.github.io/better-smc-mixer/editor/",
+  "cheat": "https://github.com/doctorsolberg/better-smc-mixer/blob/main/docs/user/panel.md",
+  "image": "site/img/hub-card.webp",
+  "color": "#5BA0FA"
+}
