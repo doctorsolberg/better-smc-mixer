@@ -6,20 +6,20 @@
    "size": 6312
   },
   "controller": {
-   "build_id": "4bd83edf790f4a0cd12dbc81fb7bb71acd3fc307",
-   "sha256": "cc831f943f5303d7be8f009752962f34ae81434fa8773b70f8121f2d2f033af7",
+   "build_id": "7d8392e59d67f5874a98667062afe38a2d286842",
+   "sha256": "6de3b541793b369c5398d41c1dd405577e84359bf964e992699af25cc9561e54",
    "size": 105488
   },
   "controller-ble": {
-   "build_id": "8eeb3ce7489a5db9c5cc0f44ba17d094c8055bfa",
-   "sha256": "2d20c076e4a0fa4c41203bbb310f9ede510f08fe785c8eba1f9a76e705d49481",
+   "build_id": "743c3db7c727913761bed5c75df0490e541ddbe8",
+   "sha256": "2de29f1e301639174bef861db38e83691fe7c84f245f5e50227d7957b2ed76a4",
    "size": 174248
   },
   "hwtest": {
-   "build_id": "b23ac25afa7217df9ac1f7e80ebda4c9b5c0fca8",
-   "sha256": "9671644278ec93a85d1192a61497eb8beba2266911dd9a179b5fc5bd1d910f8a",
+   "build_id": "bbe562951b75488ec2a21c4b883362e601c79671",
+   "sha256": "6757b4cca28413170ce90012dab5ddd0ab477fc63a6565086001132ccc227200",
    "size": 74288
   }
  },
- "version": "0.1.2"
+ "version": "0.1.3"
 }
