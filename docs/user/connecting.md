@@ -22,6 +22,10 @@ The mixer is a class-compliant USB MIDI device: no driver is needed. It shows tw
 Some MIDI monitors show only the device's name, so the two entries can look alike. In music apps,
 choose **SMC-Mixer**.
 
+On Windows the second port is usually named **MIDIIN2 (SMC-Mixer)** and **MIDIOUT2 (SMC-Mixer)**
+(newer Windows 11 versions may show **SMC-Mixer Config**); it is the editor's, as above. The
+editor finds it by either name from 0.1.3 on.
+
 ## Bluetooth
 
 With better-smc-mixer, the mixer is a Bluetooth MIDI device named **Better-SMC-Mixer**. Bluetooth

@@ -38,6 +38,27 @@ const MAX_SETS = 8; // a change of more CFG_SETs than this goes as the whole con
 const SENT_WAIT_MS = 250; // a message from the port waits this long for its SENT entry (P-5)
 const SENT_KEEP_MS = 1000; // a SENT entry waits this long for its message (BLE may merge it away)
 
+// Web MIDI's names for the mixer's USB ports (docs/usb.md, "USB MIDI"). macOS and ALSA give a
+// port's input and output one name, "SMC-Mixer Config" for the link. Windows' legacy WinMM names
+// (the default until Windows MIDI Services' new-style names) give the device's first port its
+// name, "SMC-Mixer", and the others "MIDIINn (SMC-Mixer)" and "MIDIOUTn (SMC-Mixer)"; a second
+// mixer of the same model is "2- SMC-Mixer". So an input and an output pair up by name, or by
+// WinMM's number and device.
+const WINMM = /^midi(?:in|out)(\d+) \((.*)\)$/i;
+const MIXER_DEVICE = /^(?:\d+ ?- )?smc-mixer$/i;
+const pairKey = (name = '') => { const m = WINMM.exec(name.trim()); return m ? `winmm ${m[1]} ${m[2]}` : `name ${name}`; };
+export function pairPorts(inputs, outputs) {
+  const ins = [...inputs];
+  return [...outputs].map((o) => [ins.find((i) => pairKey(i.name) === pairKey(o.name)), o]).filter(([i]) => i);
+}
+// The link's port over USB: "SMC-Mixer Config", or on Windows a numbered port of an SMC-Mixer.
+export function isConfigPort(name = '') {
+  const m = WINMM.exec(name.trim());
+  return /smc-mixer config/i.test(name) || (!!m && m[1] !== '1' && MIXER_DEVICE.test(m[2].trim()));
+}
+// The performance port, which does not answer the link: "SMC-Mixer" (Windows: the device's name).
+const isPerformancePort = (name = '') => MIXER_DEVICE.test(name.trim()) || /(?:^|:)smc-mixer(?: \d+:\d+)?$/i.test(name.trim());
+
 function withoutNames(v) {
   if (Array.isArray(v)) return v.map(withoutNames);
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'name').map(([k, x]) => [k, withoutNames(x)]));
@@ -134,7 +155,7 @@ export class MixerDevice extends EventTarget {
       throw new LinkError('no mixer answered on any MIDI port: is it connected?');
     }
     const { input, output, linkInfo } = found;
-    this.transport = /config/i.test(output.name) ? 'USB' : 'BLE';
+    this.transport = isConfigPort(output.name) ? 'USB' : 'BLE';
     this.client = new LinkClient(webMidiTransport(input, output), { timeout: this.transport === 'USB' ? 500 : 1500 });
     this.ports = [input];
     try {
@@ -193,9 +214,8 @@ export class MixerDevice extends EventTarget {
 
   // Asks every input/output pair with the same name, the configuration port first.
   async find(access, current = () => true) {
-    const ins = [...access.inputs.values()];
-    const pairs = [...access.outputs.values()].map((o) => [ins.find((i) => i.name === o.name), o]).filter(([i]) => i);
-    const rank = (n) => (/smc-mixer config/i.test(n) ? 0 : /smc-mixer$/i.test(n) ? 2 : 1);
+    const pairs = pairPorts(access.inputs.values(), access.outputs.values());
+    const rank = (n) => (isConfigPort(n) ? 0 : isPerformancePort(n) ? 2 : 1);
     pairs.sort((a, b) => rank(a[1].name) - rank(b[1].name));
     for (const [input, output] of pairs) {
       if (!current()) return null;
@@ -222,8 +242,7 @@ export class MixerDevice extends EventTarget {
   // M-Vave's firmware: a port pair whose output answers the service SysEx's name request with an
   // SMC-Mixer's ("SMC-Mixer-Private" on the versions seen, so that one is asked first).
   async findStock(access, current = () => true) {
-    const ins = [...access.inputs.values()];
-    const pairs = [...access.outputs.values()].map((o) => [ins.find((i) => i.name === o.name), o]).filter(([i]) => i);
+    const pairs = pairPorts(access.inputs.values(), access.outputs.values());
     pairs.sort((a, b) => Number(!/private/i.test(a[1].name)) - Number(!/private/i.test(b[1].name)));
     for (const [input, output] of pairs) {
       if (!current()) return null;
@@ -357,7 +376,7 @@ export class MixerDevice extends EventTarget {
   // The MIDI the mixer sends, for the monitor: its performance port on USB, the same port on BLE.
   listenMidi(access, configInput) {
     const perf = this.transport === 'USB'
-      ? [...access.inputs.values()].find((i) => i !== configInput && /smc-mixer$/i.test(i.name)) : null;
+      ? [...access.inputs.values()].find((i) => i !== configInput && isPerformancePort(i.name)) : null;
     const show = (e) => {
       const d = e.data;
       if (!d.length || d[0] >= 0xF0) return;

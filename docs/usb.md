@@ -194,6 +194,16 @@ host sees two ports ([SPEC](SPEC.md) FR-IO-01):
 | 0 | "SMC-Mixer" | performance: the core's MIDI out, MIDI in for LED feedback |
 | 1 | "SMC-Mixer Config" | the command/configuration link over SysEx, including panel and SENT events ([link.md](link.md), "Over SysEx") |
 
+On Windows the names depend on its MIDI naming. Windows' legacy WinMM names, the default until
+Windows MIDI Services' new-style names reach a PC, ignore the jacks' strings: the first port takes
+the device's name, "SMC-Mixer", the second "MIDIIN2 (SMC-Mixer)" and "MIDIOUT2 (SMC-Mixer)", and a
+second mixer of the same model "2- SMC-Mixer". The new-style names are built from the jacks'
+strings ("SMC-Mixer Config"). The editor pairs an input with its output by name or by WinMM's
+number and device, and takes a numbered port of an SMC-Mixer as the link's
+(`js/mixer.js`, `pairPorts`, `isConfigPort`; `tools/editortest/portnames.test.mjs`). Until 0.1.3
+it paired by identical names only and found no mixer under the WinMM names (a user's report,
+2026-12-08). ⚠️ Not yet checked on a Windows PC.
+
 The port names are the jacks' strings. ✅ macOS shows them (2026-11-11): CoreMIDI lists two
 sources and two destinations, "SMC-Mixer" and "SMC-Mixer Config", under one device; apps that
 show only the device's name (ShowMidi) list two entries with the same name, and only the first

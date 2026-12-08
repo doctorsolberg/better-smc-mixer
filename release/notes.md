@@ -7,15 +7,12 @@ It saves a full backup of the mixer's memory first; **Go back to M-Vave's firmwa
 mixer to its original firmware at any time. Guide:
 https://github.com/doctorsolberg/better-smc-mixer/blob/main/docs/user/install.md
 
-## What's new in 0.1.2
+## What's new in 0.1.3
 
-- **Light settings** (Settings ▸ Mixer ▸ Lights): the brightness of lit buttons and encoders in ten
-  steps, full by default; and a faint glow of the buttons that are off, so you can find them on a
-  dark stage, in ten steps too, off by default (the encoders' lights stay dark). While the editor
-  is Linked, the mixer follows the slider as you move it; saved like any setting. The LEDs now
-  refresh four times as often, so even the dimmest step shows without visible flicker. Needs
-  0.1.2 on the mixer: 0.1.1 and earlier keep their lights at full and play the rest of a
-  configuration as before.
+- **Windows:** the editor now finds a mixer running better-smc-mixer over USB on Windows. Windows
+  names the mixer's settings port "MIDIOUT2 (SMC-Mixer)", which the editor did not recognise, so
+  it could not connect after installation, nor go back to M-Vave's firmware from there. The
+  firmware is 0.1.2's with the new version number.
 
 ## What it does
 
