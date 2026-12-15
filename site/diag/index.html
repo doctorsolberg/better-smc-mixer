@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Better SMC-Mixer: diagnostics</title>
+<link rel="stylesheet" href="../site.css">
+<style>
+  main { max-width: 760px; margin: 0 auto; padding: 40px var(--pad) 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 .4em; }
+  ol, ul { padding-left: 1.3em; }
+  li { margin: .25em 0; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin: 24px 0; box-shadow: var(--shadow); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 8px; }
+  button { font: inherit; padding: .55em 1.2em; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  button:disabled { opacity: .5; cursor: default; }
+  progress { width: 100%; height: 8px; }
+  #status { color: var(--muted); min-height: 1.5em; }
+  #summary { list-style: none; padding: 0; }
+  #summary li { padding-left: 1.6em; position: relative; }
+  #summary li::before { content: "•"; position: absolute; left: .4em; color: var(--muted); }
+  #summary li.ok::before { content: "✓"; color: #2e9d5b; left: .2em; }
+  #summary li.bad::before { content: "✗"; color: #d14b3c; left: .2em; }
+  .muted { color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SMC-Mixer diagnostics</h1>
+  <p>This page reads the mixer and saves what it finds in one file, for a
+    <a href="https://github.com/doctorsolberg/better-smc-mixer/issues">GitHub issue</a>.
+    It works with M-Vave’s firmware and with better-smc-mixer. <strong>It writes nothing to the mixer</strong>
+    and does not restart it.</p>
+  <ol>
+    <li>Connect the mixer with a USB cable and switch it on.</li>
+    <li>Close everything else that uses MIDI: the editor’s tab, M-UPGRADE, MIDI Suite, SincoOTA, your
+      music apps. Another app can keep the mixer’s ports busy, especially on Windows.</li>
+    <li>Press <strong>Run diagnostics</strong> and allow MIDI when the browser asks. Keep the cable
+      in and this tab open. Unanswered requests can make the scan take longer.</li>
+    <li>Attach only the <em>BSM-Diagnostics Public … .json</em> file to the issue.</li>
+  </ol>
+  <div class="panel">
+    <div class="actions">
+      <button id="run" class="primary">Run diagnostics</button>
+      <button id="save" hidden>Save public report</button>
+      <button id="full" hidden>Save full report (private)</button>
+    </div>
+    <progress id="bar" aria-label="Reading progress" hidden></progress>
+    <p id="status" role="status">Needs Chrome, Edge or Brave on a computer.</p>
+    <ul id="summary"></ul>
+  </div>
+  <p class="muted">The public report includes browser and MIDI port details and the diagnostic
+    checks, but no flash dump. The optional full report includes the flash dump, which can contain
+    settings and Bluetooth pairing data. Keep it private. The page does not upload either file.</p>
+</main>
+<script type="module" src="page.js"></script>
+
+</body>
+</html>

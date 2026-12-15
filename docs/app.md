@@ -551,6 +551,35 @@ is deliberately not offered in the first release: the editor has no signature or
 check for local files (the owner, 2026-11-21). The wizard still requires a matching mixer and a
 verified flash layout and backup. "Check for updates" has not run against the physical mixer.
 
+**The diagnostics page** (`site/diag/`, published at `/diag/` and linked from nowhere: the link
+goes to a user in an issue): one button reads the mixer over USB and saves a public summary
+for a GitHub issue. The full `BSM-Diagnostics <date> <time>.json`, including the stock flash
+dump, is available separately for private sharing. It writes nothing to the mixer and does
+not restart it. It imports the published editor's modules (`../editor/js/`), so it checks with the
+same code and the same release files (`../manifest.json`) that editor installs. The file holds
+the browser (user agent and its high-entropy hints), the MIDI permission, every port with its
+name and manufacturer, every probe (our GET_INFO on mixer outputs other than the performance port,
+then M-Vave's name `0x11` on mixer outputs if ours did not answer) with each reply, the port it came
+back on and its time. Other devices are enumerated, not opened or probed. The report also includes
+the messages heard while looking for the mixer (at most 400; after that only a count per
+input). With M-Vave's firmware: the whole memory read twice in
+256-byte blocks (1 s a try, 3 tries, as the editor reads it), each failed or retried block with
+its attempts, the blocks that differ between the passes, the dump (base64 in the JSON:
+GitHub attaches no `.bin`), sector 0 read again in 64-byte reads, per-region hashes, sector 0
+and the stock directory as parsed, the boot chain, the sectors in use, and the installer's plan
+(`installplan.js`) in its auto, stock and raw views with every check's text, then what the
+editor would decide. An interrupted read keeps the blocks it received; missing blocks are listed
+and zero-filled in the full export. Checks run only when at least two passes were requested and
+every requested pass read all blocks with identical results. With ours: GET_INFO, CFG_INFO,
+CFG_STATE and STOCK's check. No configuration transfer is started: it can interrupt a pending
+save or upload on 0.1.3. A step that fails is recorded and the others still run. The public export
+has the release information, timings, errors and installer checks, without the dump, MIDI traffic,
+or port identifiers. Neither file is uploaded by the page.
+✅ 2026-12-15, Chrome on macOS, the developer's mixer over USB: ours 0.1.3 (STOCK check ok);
+M-Vave's V013 (two identical passes, every check holding); and V013 started with sector 0
+already pointing at ours, where it reports the installer's refusal and its reason. Not run:
+Windows, a version other than V013, Bluetooth (the page has no Bluetooth route).
+
 ## Planned settings
 
 SPEC asks for settings that `config/schema.json` and the firmware do not have yet. The owner
