@@ -30,33 +30,32 @@
 <body>
 <main>
   <h1>SMC-Mixer diagnostics</h1>
-  <p>This page reads the mixer and saves what it finds in one file, for a
-    <a href="https://github.com/doctorsolberg/better-smc-mixer/issues">GitHub issue</a>.
-    It works with M-Vave’s firmware and with better-smc-mixer. <strong>It writes nothing to the mixer</strong>
-    and does not restart it.</p>
+  <p>Run one scan to download a single JSON file with diagnostic results and, on M-Vave’s
+    firmware, the mixer’s flash dump. The page also supports better-smc-mixer, which does not
+    expose a flash dump. <strong>Nothing is written to the mixer</strong>, and it does not restart.</p>
   <ol>
     <li>Connect the mixer with a USB cable and switch it on.</li>
     <li>Close everything else that uses MIDI: the editor’s tab, M-UPGRADE, MIDI Suite, SincoOTA, your
       music apps. Another app can keep the mixer’s ports busy, especially on Windows.</li>
     <li>Press <strong>Run diagnostics</strong> and allow MIDI when the browser asks. Keep the cable
       in and this tab open. Unanswered requests can make the scan take longer.</li>
-    <li>Attach only the <em>BSM-Diagnostics Public … .json</em> file to the issue.</li>
+    <li>Email the downloaded <em>BSM-Diagnostics … .json</em> file to the person helping you.
+      If the download doesn’t start, click <strong>Save full report</strong> after the scan.</li>
   </ol>
   <div class="panel">
     <div class="actions">
       <button id="run" class="primary">Run diagnostics</button>
-      <button id="save" hidden>Save public report</button>
-      <button id="full" hidden>Save full report (private)</button>
+      <button id="full" disabled>Save full report</button>
     </div>
     <progress id="bar" aria-label="Reading progress" hidden></progress>
     <p id="status" role="status">Needs Chrome, Edge or Brave on a computer.</p>
     <ul id="summary"></ul>
   </div>
-  <p class="muted">The public report includes browser and MIDI port details and the diagnostic
-    checks, but no flash dump. The optional full report includes the flash dump, which can contain
-    settings and Bluetooth pairing data. Keep it private. The page does not upload either file.</p>
+  <p class="muted">The report includes browser and MIDI port details. A flash dump can contain
+    settings and Bluetooth pairing data, so send the file privately rather than posting it in
+    a public issue. The page does not upload it.</p>
 </main>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=2"></script>
 
 </body>
 </html>

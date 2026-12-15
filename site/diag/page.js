@@ -1,5 +1,4 @@
-// The diagnostics page (diag.js collects; this shows it). One button: read the mixer, show what was
-// found, save one file to attach to a GitHub issue.
+// One scan downloads one full report for private sharing. Keep a manual download as a fallback.
 import { collect, summary, reportFile } from './diag.js';
 
 const $ = (s) => document.querySelector(s);
@@ -7,13 +6,12 @@ const run = $('#run');
 const status = $('#status');
 const bar = $('#bar');
 const list = $('#summary');
-const again = $('#save');
 const full = $('#full');
 let report = null;
 
-function save(share) {
+function save() {
   if (!report) return;
-  const file = reportFile(report, { public: share });
+  const file = reportFile(report);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([file.text], { type: 'application/json' }));
   a.download = file.name;
@@ -32,8 +30,7 @@ function progress({ phase, done, total }) {
 
 run.addEventListener('click', async () => {
   run.disabled = true;
-  again.hidden = true;
-  full.hidden = true;
+  full.disabled = true;
   report = null;
   list.replaceChildren();
   bar.hidden = true;
@@ -58,12 +55,13 @@ run.addEventListener('click', async () => {
     list.append(li);
   }
   bar.hidden = true;
-  status.textContent = 'Done. Your browser should download the public report. If it doesn’t, use “Save public report” below.';
-  again.hidden = false;
-  full.hidden = !report.stock?.dump;
+  const contents = report.stock?.dump?.complete ? 'The file includes the full flash dump.' :
+    report.stock?.dump ? 'The file includes the flash blocks that were read and lists any gaps.' :
+      'No flash dump was collected; the file contains the diagnostic results only.';
+  status.textContent = `Done. ${contents} If the download didn’t start, click “Save full report”.`;
+  full.disabled = false;
   run.disabled = false;
   run.textContent = 'Run again';
-  save(true);
+  save();
 });
-again.addEventListener('click', () => save(true));
-full.addEventListener('click', () => save(false));
+full.addEventListener('click', save);

@@ -551,10 +551,11 @@ is deliberately not offered in the first release: the editor has no signature or
 check for local files (the owner, 2026-11-21). The wizard still requires a matching mixer and a
 verified flash layout and backup. "Check for updates" has not run against the physical mixer.
 
-**The diagnostics page** (`site/diag/`, published at `/diag/` and linked from nowhere: the link
-goes to a user in an issue): one button reads the mixer over USB and saves a public summary
-for a GitHub issue. The full `BSM-Diagnostics <date> <time>.json`, including the stock flash
-dump, is available separately for private sharing. It writes nothing to the mixer and does
+**The diagnostics page** (`site/diag/`, published at `/diag/` without a link on the home page):
+one button reads the mixer over USB and downloads `BSM-Diagnostics <date> <time>.json`, including
+the stock flash dump when available. Send it privately, not as a GitHub attachment. The visible
+**Save full report** button becomes active after the scan and saves the same file if the browser
+blocks the automatic download. The page writes nothing to the mixer and does
 not restart it. It imports the published editor's modules (`../editor/js/`), so it checks with the
 same code and the same release files (`../manifest.json`) that editor installs. The file holds
 the browser (user agent and its high-entropy hints), the MIDI permission, every port with its
@@ -572,9 +573,8 @@ editor would decide. An interrupted read keeps the blocks it received; missing b
 and zero-filled in the full export. Checks run only when at least two passes were requested and
 every requested pass read all blocks with identical results. With ours: GET_INFO, CFG_INFO,
 CFG_STATE and STOCK's check. No configuration transfer is started: it can interrupt a pending
-save or upload on 0.1.3. A step that fails is recorded and the others still run. The public export
-has the release information, timings, errors and installer checks, without the dump, MIDI traffic,
-or port identifiers. Neither file is uploaded by the page.
+save or upload on 0.1.3. A step that fails is recorded and the others still run. The page does not
+upload the report.
 ✅ 2026-12-15, Chrome on macOS, the developer's mixer over USB: ours 0.1.3 (STOCK check ok);
 M-Vave's V013 (two identical passes, every check holding); and V013 started with sector 0
 already pointing at ours, where it reports the installer's refusal and its reason. Not run:
